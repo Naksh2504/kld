@@ -1,0 +1,644 @@
+/* SignInModal.css - Centered Modal Popup with Original 3D Box Stack */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* 1. Backdrop Overlay */
+.signin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  padding: 20px;
+  animation: signinFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@keyframes signinFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 2. Centered Floating Dialog Card */
+.signin-modal-dialog {
+  display: flex;
+  width: 100%;
+  max-width: 860px;
+  min-height: 570px;
+  background-color: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.35), 0 0 1px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: signinScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes signinScaleUp {
+  from {
+    transform: scale(0.94) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 3. Left Showcase Column */
+.signin-modal-showcase {
+  width: 48%;
+  background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%), url('/modal-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.signin-modal-showcase canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 4. Right Content Column */
+.signin-modal-content {
+  width: 52%;
+  background-color: #ffffff;
+  padding: 38px 36px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  color: #18181b;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+/* Close Button */
+.signin-modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  color: #71717a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  z-index: 10;
+}
+
+.signin-modal-close-btn:hover {
+  background: #e4e4e7;
+  color: #18181b;
+  transform: scale(1.05);
+}
+
+/* Header Typography */
+.signin-modal-header {
+  margin-bottom: 24px;
+}
+
+.signin-modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: #18181b;
+  margin: 0 0 6px;
+}
+
+.signin-modal-subtitle {
+  font-size: 13px;
+  color: #71717a;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Buttons Stack */
+.signin-buttons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.signin-btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #18181b;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.signin-btn-google:hover {
+  background-color: #27272a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.signin-btn-facebook {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #18181b;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1.5px solid #e4e4e7;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.signin-btn-facebook:hover {
+  background-color: #fafafa;
+  border-color: #d4d4d8;
+}
+
+.signin-btn-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #18181b;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1.5px solid #e4e4e7;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.signin-btn-email:hover {
+  background-color: #fafafa;
+  border-color: #d4d4d8;
+}
+
+/* Forms & Inputs */
+.signin-input-wrapper {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.signin-input-wrapper label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3f3f46;
+  margin-bottom: 6px;
+}
+
+.signin-input-field {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid #e4e4e7;
+  background-color: #fafafa;
+  padding: 0 14px;
+  font-size: 14px;
+  color: #18181b;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.signin-input-field:focus {
+  border-color: #4f46e5;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.signin-submit-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease;
+}
+
+.signin-submit-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+}
+
+.signin-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alerts */
+.signin-alert {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.signin-alert-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.signin-alert-success {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+}
+
+/* Footer Terms */
+.signin-modal-footer {
+  margin-top: 24px;
+  font-size: 11px;
+  color: #a1a1aa;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.signin-modal-footer a {
+  color: #71717a;
+  text-decoration: underline;
+}
+
+/* =========================================================================
+   ANIMATED 3D CARDBOARD BOXES STACK (EXACT ORIGINAL PRESERVED)
+   ========================================================================= */
+.signin-stack-container {
+  position: absolute;
+  left: 40%;
+  top: 60%;
+  transform: translate(-50%, -50%) scale(0.58);
+  width: 0px;
+  height: 0px;
+  perspective: 2200px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.signin-box-stack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.signin-box-drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.signin-floor-shadow {
+  position: absolute;
+  width: 600px;
+  height: 300px;
+  left: -200px;
+  top: 120px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+  transform: rotateX(85deg) rotateZ(-10deg);
+  opacity: 0;
+  animation: signin-shadowDrop 0.8s ease-in forwards;
+  animation-delay: 0.1s;
+}
+
+@keyframes signin-shadowDrop {
+  0% {
+    opacity: 0;
+    transform: rotateX(85deg) rotateZ(-10deg) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(85deg) rotateZ(-10deg) scale(1);
+  }
+}
+
+.signin-cardboard-box {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(-15deg) rotateY(28deg);
+}
+
+.signin-c-body,
+.signin-c-lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+
+.signin-c-lid {
+  height: var(--lh);
+  transform: translate3d(0, -1px, 0);
+}
+
+.signin-c-face {
+  position: absolute;
+  display: block;
+  background-color: #d8c3a5;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+}
+
+.signin-c-face::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.8'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(to right, rgba(0, 0, 0, 0.06) 0px, rgba(0, 0, 0, 0.06) 3px, rgba(255, 255, 255, 0.04) 3px, rgba(255, 255, 255, 0.04) 6px);
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+}
+
+.signin-c-body .signin-c-front {
+  width: var(--w);
+  height: var(--h);
+  transform: rotateY(0deg) translateZ(calc(var(--d) / 2));
+  background: linear-gradient(to bottom, #d2a57c, #cc9c72);
+}
+
+.signin-c-body .signin-c-back {
+  width: var(--w);
+  height: var(--h);
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background: #cc9c72;
+}
+
+.signin-c-body .signin-c-right {
+  width: var(--d);
+  height: var(--h);
+  left: calc((var(--w) - var(--d)) / 2);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  background: linear-gradient(to bottom left, #b5865d, #ae7f56);
+}
+
+.signin-c-body .signin-c-left {
+  width: var(--d);
+  height: var(--h);
+  left: calc((var(--w) - var(--d)) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background: #ae7f56;
+}
+
+.signin-c-body .signin-c-top {
+  width: var(--w);
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+  background: radial-gradient(circle at 30% 30%, #e2bb94, #dcb38a);
+}
+
+.signin-c-body .signin-c-bottom {
+  width: var(--w);
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.signin-c-lid .signin-c-front {
+  width: calc(var(--w) + 6px);
+  height: var(--lh);
+  left: -3px;
+  top: 0;
+  transform: rotateY(0deg) translateZ(calc(var(--d) / 2 + 3px));
+  background: linear-gradient(to bottom, #deb188, #d6a880);
+}
+
+.signin-c-lid .signin-c-back {
+  width: calc(var(--w) + 6px);
+  height: var(--lh);
+  left: -3px;
+  top: 0;
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2 + 3px));
+  background: #d6a880;
+}
+
+.signin-c-lid .signin-c-right {
+  width: calc(var(--d) + 6px);
+  height: var(--lh);
+  left: calc((var(--w) - var(--d)) / 2 - 3px);
+  top: 0;
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2 + 3px));
+  background: linear-gradient(to bottom left, #c4966e, #bc8e66);
+}
+
+.signin-c-lid .signin-c-left {
+  width: calc(var(--d) + 6px);
+  height: var(--lh);
+  left: calc((var(--w) - var(--d)) / 2 - 3px);
+  top: 0;
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 + 3px));
+  background: #bc8e66;
+}
+
+.signin-c-lid .signin-c-top {
+  width: calc(var(--w) + 6px);
+  height: calc(var(--d) + 6px);
+  left: -3px;
+  top: calc((var(--lh) - var(--d) - 6px) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--lh) / 2));
+  background: radial-gradient(circle at 30% 30%, #f0cca6, #e8c49f);
+}
+
+.signin-c-lid .signin-c-bottom {
+  width: calc(var(--w) + 6px);
+  height: calc(var(--d) + 6px);
+  left: -3px;
+  top: calc((var(--lh) - var(--d) - 6px) / 2);
+  transform: rotateX(-90deg) translateZ(calc(var(--lh) / 2));
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  background: transparent;
+}
+
+.signin-has-tape-x::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  margin-left: -8px;
+  background-color: rgba(245, 240, 235, 0.75);
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.15), -1px 0 3px rgba(0, 0, 0, 0.15), inset 0 0 2px rgba(255, 255, 255, 0.8);
+  z-index: 1;
+}
+
+.signin-c-top.signin-has-tape-z::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin-top: -8px;
+  width: 100%;
+  height: 16px;
+  background-color: rgba(245, 240, 235, 0.75);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), 0 -1px 3px rgba(0, 0, 0, 0.15), inset 0 0 2px rgba(255, 255, 255, 0.8);
+  z-index: 1;
+}
+
+.signin-box1-drop {
+  animation: signin-drop1 0.6s ease-in forwards;
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+@keyframes signin-drop1 {
+  0% {
+    transform: translate3d(40px, -100vh, -50px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(40px, 50px, -50px);
+    opacity: 1;
+  }
+}
+
+.signin-box2-drop {
+  animation: signin-drop2 0.6s ease-in forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+@keyframes signin-drop2 {
+  0% {
+    transform: translate3d(-120px, -100vh, 160px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-120px, 60px, 160px);
+    opacity: 1;
+  }
+}
+
+.signin-box3-drop {
+  animation: signin-drop3 0.6s ease-in forwards;
+  animation-delay: 0.5s;
+  opacity: 0;
+}
+
+@keyframes signin-drop3 {
+  0% {
+    transform: translate3d(30px, -100vh, -40px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(30px, -90px, -40px);
+    opacity: 1;
+  }
+}
+
+.signin-box4-drop {
+  animation: signin-drop4 0.6s ease-in forwards;
+  animation-delay: 0.7s;
+  opacity: 0;
+}
+
+@keyframes signin-drop4 {
+  0% {
+    transform: translate3d(-90px, -100vh, 170px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-90px, -20px, 170px);
+    opacity: 1;
+  }
+}
+
+.signin-box5-drop {
+  animation: signin-drop5 0.6s ease-in forwards;
+  animation-delay: 0.9s;
+  opacity: 0;
+}
+
+@keyframes signin-drop5 {
+  0% {
+    transform: translate3d(30px, -100vh, 0px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(30px, -210px, 0px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .signin-modal-dialog {
+    flex-direction: column;
+    max-width: 440px;
+  }
+  .signin-modal-showcase {
+    display: none;
+  }
+  .signin-modal-content {
+    width: 100%;
+    padding: 28px 24px;
+  }
+}
